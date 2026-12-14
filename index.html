@@ -5,69 +5,217 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>پاشا قمی</title>
 <meta name="description" content="پاشا قمی — صفحهٔ شخصی">
+<meta name="theme-color" content="#0b0d10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0b0d10; --fg:#e9edf2; --muted:#8b95a3;
     --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.035);
-    --accent:#7cc4ff;
+    --accent:#7cc4ff; --accent2:#a78bfa;
+    --font:Vazirmatn,system-ui,-apple-system,"Segoe UI",sans-serif;
   }
   @media (prefers-color-scheme: light){
     :root{ --bg:#f7f8fa; --fg:#12161c; --muted:#5d6673;
-           --line:rgba(0,0,0,.09); --card:rgba(0,0,0,.025); --accent:#0b6bcb; }
+           --line:rgba(0,0,0,.09); --card:rgba(0,0,0,.025);
+           --accent:#0b6bcb; --accent2:#7c5cf0; }
   }
   *{box-sizing:border-box}
-  html,body{height:100%}
+  html,body{min-height:100%}
   body{
     margin:0; background:var(--bg); color:var(--fg);
-    font-family:Vazirmatn,system-ui,-apple-system,"Segoe UI",sans-serif;
-    display:flex; align-items:center; justify-content:center;
-    padding:32px 20px; line-height:1.9;
+    font-family:var(--font); line-height:1.9;
     -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; align-items:center;
+    padding:0 20px 40px; overflow-x:hidden;
   }
-  .wrap{width:100%; max-width:620px}
+  body.en{ --font:Inter,Vazirmatn,system-ui,sans-serif; }
+
+  .aurora{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none}
+  .aurora span{
+    position:absolute; display:block; border-radius:50%;
+    filter:blur(70px); opacity:.30;
+    animation:drift 22s ease-in-out infinite alternate;
+  }
+  .aurora span:nth-child(1){width:46vmax;height:46vmax;top:-16vmax;inset-inline-start:-10vmax;background:var(--accent)}
+  .aurora span:nth-child(2){width:38vmax;height:38vmax;bottom:-14vmax;inset-inline-end:-8vmax;background:var(--accent2);animation-delay:-7s;opacity:.24}
+  .aurora span:nth-child(3){width:26vmax;height:26vmax;top:38%;inset-inline-start:52%;background:var(--accent);animation-delay:-13s;opacity:.14}
+  @keyframes drift{
+    from{transform:translate3d(0,0,0) scale(1)}
+    to{transform:translate3d(4vmax,-3vmax,0) scale(1.14)}
+  }
+
+  .topbar{width:100%; max-width:620px; display:flex; justify-content:flex-end; padding:22px 0 0}
+  .lang{
+    position:relative; display:inline-flex; gap:2px; padding:3px;
+    border:1px solid var(--line); border-radius:999px; background:var(--card);
+    backdrop-filter:blur(8px);
+  }
+  .lang button{
+    position:relative; z-index:1; border:0; background:none; cursor:pointer;
+    font:inherit; font-size:12.5px; font-weight:600; letter-spacing:.02em;
+    color:var(--muted); padding:5px 13px; border-radius:999px;
+    transition:color .25s ease;
+  }
+  .lang button.on{color:var(--bg)}
+  .lang .pill{
+    position:absolute; z-index:0; top:3px; bottom:3px; left:0;
+    border-radius:999px; background:var(--fg);
+    transition:transform .34s cubic-bezier(.34,1.4,.5,1), width .34s cubic-bezier(.34,1.4,.5,1);
+  }
+
+  .wrap{width:100%; max-width:620px; margin-top:clamp(28px,7vh,72px)}
   .avatar{
     width:76px;height:76px;border-radius:50%;
-    background:linear-gradient(135deg,var(--accent),#a78bfa);
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
     display:grid;place-items:center;font-size:30px;font-weight:800;color:#0b0d10;
     margin-bottom:22px;
+    box-shadow:0 10px 34px -12px var(--accent);
+    animation:float 6s ease-in-out infinite;
   }
+  @keyframes float{50%{transform:translateY(-6px)}}
   h1{font-size:clamp(26px,6vw,38px);font-weight:800;margin:0 0 6px;letter-spacing:-.5px}
   .role{color:var(--muted);font-size:15px;margin:0 0 26px}
   .card{
     border:1px solid var(--line); background:var(--card);
     border-radius:16px; padding:20px 22px; margin-bottom:16px;
+    backdrop-filter:blur(6px);
+    transition:border-color .3s ease, transform .3s ease, box-shadow .3s ease;
   }
-  .card p{margin:0;font-size:15px;color:var(--fg);opacity:.92}
+  .card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px);box-shadow:0 16px 40px -24px var(--accent)}
+  .card p{margin:0;font-size:15px;opacity:.92}
   .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
   .links a{
     text-decoration:none;color:var(--fg);font-size:14px;
     border:1px solid var(--line);border-radius:999px;padding:8px 16px;
-    transition:.18s ease;
+    background:var(--card);
+    transition:border-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease;
   }
-  .links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  .links a:hover,.links a:focus-visible{
+    border-color:var(--accent);color:var(--accent);transform:translateY(-2px);
+    box-shadow:0 10px 26px -16px var(--accent); outline:none;
+  }
   footer{margin-top:30px;font-size:13px;color:var(--muted)}
   .dot{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(14px);filter:blur(4px)}
+  .reveal.in{
+    opacity:1;transform:none;filter:none;
+    transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),filter .7s ease;
+  }
+
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s}
+  body.switching .wrap{opacity:.35;transition:opacity .16s ease}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none;filter:none}
+  }
 </style>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <div class="lang" role="group" aria-label="Language / زبان">
+      <i class="pill" aria-hidden="true"></i>
+      <button type="button" data-lang="fa" class="on" aria-pressed="true">فا</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
   <main class="wrap">
-    <div class="avatar">پ</div>
-    <h1>پاشا قمی</h1>
-    <p class="role">می‌سازم، می‌نویسم، و گاهی خراب می‌کنم تا بهتر بسازم.</p>
+    <div class="avatar reveal" aria-hidden="true">پ</div>
+    <h1 class="reveal" data-fa="پاشا قمی" data-en="Pasha Ghomi">پاشا قمی</h1>
+    <p class="role reveal"
+       data-fa="می‌سازم، می‌نویسم، و گاهی خراب می‌کنم تا بهتر بسازم."
+       data-en="I build, I write, and sometimes break things to build them better.">می‌سازم، می‌نویسم، و گاهی خراب می‌کنم تا بهتر بسازم.</p>
 
-    <div class="card">
-      <p>این صفحه فعلاً یک نسخهٔ ساده و استاتیک است. به‌زودی چیزهای بیشتری اینجا جمع می‌شود.</p>
+    <div class="card reveal">
+      <p data-fa="این صفحه فعلاً یک نسخهٔ ساده و استاتیک است. به‌زودی چیزهای بیشتری اینجا جمع می‌شود."
+         data-en="This page is a simple static version for now. More is coming soon.">این صفحه فعلاً یک نسخهٔ ساده و استاتیک است. به‌زودی چیزهای بیشتری اینجا جمع می‌شود.</p>
     </div>
 
-    <div class="links">
-      <a href="https://github.com/sirpasha" target="_blank" rel="noopener">گیت‌هاب</a>
-      <a href="mailto:pasha.ghomi66@gmail.com">ایمیل</a>
+    <div class="links reveal">
+      <a href="https://github.com/sirpasha" target="_blank" rel="noopener" data-fa="گیت‌هاب" data-en="GitHub">گیت‌هاب</a>
+      <a href="mailto:pasha.ghomi66@gmail.com" data-fa="ایمیل" data-en="Email">ایمیل</a>
     </div>
 
-    <footer>pashaq.ir <span class="dot">·</span> ۱۴۰۵</footer>
+    <footer class="reveal">pashaq.ir <span class="dot">·</span> <span data-fa="۱۴۰۵" data-en="2026">۱۴۰۵</span></footer>
   </main>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var btns=Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+  var pill=document.querySelector('.lang .pill');
+  var avatar=document.querySelector('.avatar');
+
+  function movePill(){
+    var on=document.querySelector('.lang button.on');
+    if(!on) return;
+    pill.style.width=on.offsetWidth+'px';
+    pill.style.transform='translateX('+on.offsetLeft+'px)';
+  }
+
+  function apply(lang){
+    root.lang=lang;
+    root.dir=(lang==='fa')?'rtl':'ltr';
+    document.body.classList.toggle('en',lang==='en');
+    document.querySelectorAll('[data-fa]').forEach(function(el){
+      el.textContent=el.getAttribute('data-'+lang);
+    });
+    avatar.textContent=(lang==='fa')?'پ':'P';
+    document.title=(lang==='fa')?'پاشا قمی':'Pasha Ghomi';
+    btns.forEach(function(b){
+      var on=b.getAttribute('data-lang')===lang;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    movePill();
+    try{localStorage.setItem('lang',lang)}catch(e){}
+  }
+
+  function switchTo(lang){
+    if(root.lang===lang) return;
+    var run=function(){ apply(lang); };
+    if(document.startViewTransition){
+      document.startViewTransition(run);
+    }else{
+      document.body.classList.add('switching');
+      setTimeout(function(){ run(); document.body.classList.remove('switching'); },160);
+    }
+  }
+
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){ switchTo(b.getAttribute('data-lang')); });
+  });
+
+  var saved=null;
+  try{saved=localStorage.getItem('lang')}catch(e){}
+  var initial=saved || ((navigator.language||'fa').toLowerCase().indexOf('fa')===0?'fa':'en');
+  apply(initial);
+  window.addEventListener('resize',movePill);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(movePill); }
+
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var i=Array.prototype.indexOf.call(items,en.target);
+          en.target.style.transitionDelay=(Math.min(i,6)*70)+'ms';
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  }else{
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
 </body>
 </html>
