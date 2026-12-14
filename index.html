@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پاشا قمی</title>
+<meta name="description" content="پاشا قمی — صفحهٔ شخصی">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d10; --fg:#e9edf2; --muted:#8b95a3;
+    --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.035);
+    --accent:#7cc4ff;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f7f8fa; --fg:#12161c; --muted:#5d6673;
+           --line:rgba(0,0,0,.09); --card:rgba(0,0,0,.025); --accent:#0b6bcb; }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font-family:Vazirmatn,system-ui,-apple-system,"Segoe UI",sans-serif;
+    display:flex; align-items:center; justify-content:center;
+    padding:32px 20px; line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%; max-width:620px}
+  .avatar{
+    width:76px;height:76px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),#a78bfa);
+    display:grid;place-items:center;font-size:30px;font-weight:800;color:#0b0d10;
+    margin-bottom:22px;
+  }
+  h1{font-size:clamp(26px,6vw,38px);font-weight:800;margin:0 0 6px;letter-spacing:-.5px}
+  .role{color:var(--muted);font-size:15px;margin:0 0 26px}
+  .card{
+    border:1px solid var(--line); background:var(--card);
+    border-radius:16px; padding:20px 22px; margin-bottom:16px;
+  }
+  .card p{margin:0;font-size:15px;color:var(--fg);opacity:.92}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .links a{
+    text-decoration:none;color:var(--fg);font-size:14px;
+    border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+    transition:.18s ease;
+  }
+  .links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  footer{margin-top:30px;font-size:13px;color:var(--muted)}
+  .dot{color:var(--accent)}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="avatar">پ</div>
+    <h1>پاشا قمی</h1>
+    <p class="role">می‌سازم، می‌نویسم، و گاهی خراب می‌کنم تا بهتر بسازم.</p>
+
+    <div class="card">
+      <p>این صفحه فعلاً یک نسخهٔ ساده و استاتیک است. به‌زودی چیزهای بیشتری اینجا جمع می‌شود.</p>
+    </div>
+
+    <div class="links">
+      <a href="https://github.com/sirpasha" target="_blank" rel="noopener">گیت‌هاب</a>
+      <a href="mailto:pasha.ghomi66@gmail.com">ایمیل</a>
+    </div>
+
+    <footer>pashaq.ir <span class="dot">·</span> ۱۴۰۵</footer>
+  </main>
+</body>
+</html>
